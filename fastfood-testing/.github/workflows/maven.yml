@@ -1,0 +1,70 @@
+# Tên workflow, hiển thị ở tab "Actions" trên GitHub
+name: Java CI - Automation Tests
+
+# ===== KHI NÀO CHẠY =====
+on:
+  push:
+    branches: [ "main", "master" ]          # 1) mỗi lần push lên main/master
+  pull_request:
+    branches: [ "main", "master" ]          # 2) mỗi Pull Request nhắm vào main/master
+  workflow_dispatch:                        # 3) chạy tay từ tab Actions, cho phép chọn nhóm test
+    inputs:
+      test_group:
+        description: "Nhóm test cần chạy (smoke, regression hoặc all)"
+        required: false
+        default: "smoke"
+
+jobs:
+  test:
+    name: Build & Test (JUnit 5 + Selenium TestNG)
+    runs-on: ubuntu-latest                  # máy ảo Ubuntu của GitHub (đã cài sẵn Google Chrome)
+    timeout-minutes: 20                     # tự dừng nếu treo quá 20 phút
+
+    env:
+      # Push/PR không có input -> mặc định "smoke". Chạy tay thì lấy giá trị người dùng chọn.
+      TEST_GROUP: ${{ github.event.inputs.test_group || 'smoke' }}
+
+    steps:
+      # Bước 1: tải mã nguồn của repo về máy ảo
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Bước 2: cài JDK 17 và bật cache thư mục ~/.m2 (lần chạy sau nhanh hơn)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
+
+      # Bước 3: biến TEST_GROUP thành tham số Maven. "all" = không lọc, chạy toàn bộ.
+      - name: Prepare group filter
+        run: |
+          if [ "$TEST_GROUP" = "all" ]; then
+            echo "GROUP_ARG=" >> "$GITHUB_ENV"
+          else
+            echo "GROUP_ARG=-Dgroups=$TEST_GROUP" >> "$GITHUB_ENV"
+          fi
+
+      # Bước 4: Unit Test Controller (JUnit 5). -B = batch mode (log gọn), -pl = chỉ chạy 1 module
+      - name: Run JUnit 5 unit tests
+        run: mvn -B -pl controller-junit5 test $GROUP_ARG
+
+      # Bước 5: UI test Selenium + TestNG. -Dheadless=true vì máy ảo không có màn hình.
+      # Mặc định chạy trang demo đi kèm; test website thật: thêm -DbaseUrl=${{ secrets.BASE_URL }}
+      - name: Run Selenium TestNG tests (headless Chrome)
+        run: mvn -B -pl selenium-testng test $GROUP_ARG -Dheadless=true
+
+      # Bước 6: đóng gói báo cáo rồi tải lên Artifacts.
+      # if: always() -> vẫn upload khi test FAIL (lúc đó báo cáo mới quan trọng nhất)
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.run_number }}     # tên gói tải về, kèm số lần chạy
+          path: |
+            controller-junit5/target/surefire-reports/
+            selenium-testng/target/surefire-reports/
+            selenium-testng/target/screenshots/
+          if-no-files-found: warn                        # không có file thì cảnh báo, không làm job lỗi
+          retention-days: 14                             # giữ 14 ngày rồi tự xóa

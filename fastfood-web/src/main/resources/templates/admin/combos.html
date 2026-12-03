@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý combo')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Quản lý combo</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<a class="btn" th:href="@{/admin/combos/new}">+ Thêm combo</a>
+<table id="comboTable" style="margin-top:12px">
+    <thead><tr><th>Tên combo</th><th>Giá</th><th>Gồm</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${combos}">
+        <td class="name" th:text="${c.name}">Combo</td>
+        <td th:text="${#numbers.formatInteger(c.price,0,'POINT')} + ' đ'">0</td>
+        <td><span th:each="p, st : ${c.products}" th:text="${p.name} + (${st.last} ? '' : ', ')">Món</span></td>
+        <td>
+            <a class="btn small secondary" th:href="@{/admin/combos/{id}/edit(id=${c.id})}">Sửa</a>
+            <form method="post" th:action="@{/admin/combos/{id}/delete(id=${c.id})}"
+                  onsubmit="return confirm('Bạn có chắc muốn xóa combo này?');">
+                <button type="submit" class="btn-delete small danger">Xóa</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đăng nhập')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="narrow">
+    <h1 th:text="${adminArea} ? 'Đăng nhập quản trị' : 'Đăng nhập'">Đăng nhập</h1>
+    <div th:replace="~{fragments :: msg}"></div>
+    <form method="post" th:action="${adminArea} ? @{/admin/login} : @{/login}" class="card" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="text" th:value="${email}">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password">
+        <button id="btnLogin" type="submit">Đăng nhập</button>
+        <!-- TC_019: đăng nhập Google cần cấu hình OAuth; nút này chỉ là chỗ giữ chỗ -->
+        <button type="button" class="secondary" disabled title="Cần cấu hình Google OAuth">Đăng nhập bằng Google</button>
+    </form>
+    <p th:unless="${adminArea}">Chưa có tài khoản? <a th:href="@{/register}">Đăng ký</a></p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><title>Quản lý loại món</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><a href="login.html">Đăng xuất</a></nav>
+<h1>Quản lý loại món</h1>
+<label for="categoryName">Tên loại món</label><input id="categoryName" type="text">
+<button id="btnSave">Lưu</button>
+<label for="searchBox">Tìm kiếm</label><input id="searchBox" type="text">
+<div id="message"></div>
+<table id="categoryTable"><thead><tr><th>Tên loại</th><th>Thao tác</th></tr></thead><tbody></tbody></table>
+<script src="app.js"></script>
+<script>
+if (!LS.getItem('session')) { window.location.href = 'login.html'; }   // chưa đăng nhập -> về trang login
+var editingName = null;
+
+function render() {
+  var kw = document.getElementById('searchBox').value.trim().toLowerCase();
+  var tbody = document.querySelector('#categoryTable tbody');
+  tbody.innerHTML = '';
+  getCats().filter(function (n) { return n.toLowerCase().indexOf(kw) !== -1; }).forEach(function (n) {
+    var tr = document.createElement('tr');
+    var td = document.createElement('td'); td.className = 'name'; td.textContent = n; tr.appendChild(td);
+    var act = document.createElement('td');
+    var e = document.createElement('button'); e.className = 'btn-edit'; e.textContent = 'Sửa';
+    e.onclick = function () { editingName = n; document.getElementById('categoryName').value = n; };
+    var d = document.createElement('button'); d.className = 'btn-delete'; d.textContent = 'Xóa';
+    d.onclick = function () {
+      if (window.confirm('Bạn có chắc muốn xóa "' + n + '"?')) {
+        saveCats(getCats().filter(function (x) { return x !== n; })); render(); showMsg('Đã xóa loại món', true);
+      }
+    };
+    act.appendChild(e); act.appendChild(d); tr.appendChild(act); tbody.appendChild(tr);
+  });
+}
+
+document.getElementById('btnSave').addEventListener('click', function () {
+  var name = document.getElementById('categoryName').value.trim();
+  if (!name) { return showMsg('Tên loại món không được để trống', false); }
+  var cats = getCats();
+  if (cats.indexOf(name) !== -1 && name !== editingName) { return showMsg('Loại món đã tồn tại', false); }
+  if (editingName !== null) { cats[cats.indexOf(editingName)] = name; editingName = null; showMsg('Cập nhật thành công', true); }
+  else { cats.push(name); showMsg('Thêm loại món thành công', true); }
+  saveCats(cats);
+  document.getElementById('categoryName').value = '';
+  render();
+});
+['input', 'change'].forEach(function (ev) { document.getElementById('searchBox').addEventListener(ev, render); });
+render();
+</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý loại món')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Quản lý loại món</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<form id="categoryForm" method="post" th:action="@{/admin/categories/save}" class="card narrow" novalidate>
+    <input type="hidden" id="categoryId" name="id" value="">
+    <label for="categoryName">Tên loại món</label>
+    <input id="categoryName" name="name" type="text">
+    <button id="btnSave" type="submit">Lưu</button>
+</form>
+<label for="searchBox">Tìm kiếm</label>
+<input id="searchBox" type="text" style="max-width:300px">
+<table id="categoryTable" style="margin-top:12px">
+    <thead><tr><th>Tên loại</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    <tr th:each="c : ${categories}">
+        <td class="name" th:text="${c.name}">Burger</td>
+        <td>
+            <!-- Sửa: nạp tên vào ô nhập + gán id, sau đó bấm Lưu -->
+            <button type="button" class="btn-edit small secondary" th:attr="data-id=${c.id},data-name=${c.name}"
+                    onclick="document.getElementById('categoryId').value=this.dataset.id;document.getElementById('categoryName').value=this.dataset.name;">Sửa</button>
+            <!-- Xóa: hộp thoại confirm() của trình duyệt (Selenium xử lý bằng alertIsPresent) -->
+            <form method="post" th:action="@{/admin/categories/{id}/delete(id=${c.id})}"
+                  onsubmit="return confirm('Bạn có chắc muốn xóa loại món này?');">
+                <button type="submit" class="btn-delete small danger">Xóa</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<script>
+    // Lọc danh sách ngay trên trình duyệt khi gõ vào ô tìm kiếm
+    function filterRows() {
+        var kw = document.getElementById('searchBox').value.trim().toLowerCase();
+        document.querySelectorAll('#categoryTable tbody tr').forEach(function (tr) {
+            var name = tr.querySelector('td.name').textContent.toLowerCase();
+            tr.style.display = name.indexOf(kw) !== -1 ? '' : 'none';
+        });
+    }
+    ['input', 'change'].forEach(function (ev) { document.getElementById('searchBox').addEventListener(ev, filterRows); });
+</script>
+</main>
+</body>
+</html>

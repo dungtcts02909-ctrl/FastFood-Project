@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Giỏ hàng')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Giỏ hàng / Xác nhận đơn</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<p th:if="${cart.empty}">Giỏ hàng đang trống. <a th:href="@{/menu}">Chọn món</a></p>
+<div th:unless="${cart.empty}">
+    <table id="cartTable">
+        <thead><tr><th>Món</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="l : ${cart.lines}">
+            <td th:text="${l.name}">Tên</td>
+            <td th:text="${#numbers.formatInteger(l.unitPrice,0,'POINT')} + ' đ'">0</td>
+            <td th:text="${l.quantity}">1</td>
+            <td th:text="${#numbers.formatInteger(l.subtotal,0,'POINT')} + ' đ'">0</td>
+            <td>
+                <form method="post" th:action="@{/cart/remove}">
+                    <input type="hidden" name="itemType" th:value="${l.itemType}">
+                    <input type="hidden" name="refId" th:value="${l.refId}">
+                    <button class="small danger" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+        <tfoot><tr><th colspan="3" class="right">Tổng cộng</th>
+            <th id="cartTotal" th:text="${#numbers.formatInteger(cart.total,0,'POINT')} + ' đ'">0</th><th></th></tr></tfoot>
+    </table>
+    <form method="post" th:action="@{/cart/checkout}" class="card narrow" style="margin-top:16px">
+        <label for="address">Địa chỉ giao hàng</label>
+        <input id="address" name="address" type="text">
+        <label for="paymentMethod">Phương thức thanh toán</label>
+        <select id="paymentMethod" name="paymentMethod">
+            <option th:each="m : ${methods}" th:value="${m}" th:text="${m.label}">COD</option>
+        </select>
+        <p class="muted">Các lựa chọn "thử nghiệm" chỉ mô phỏng, không có giao dịch thật.</p>
+        <button id="btnCheckout" type="submit">Xác nhận đặt hàng</button>
+    </form>
+</div>
+</main>
+</body>
+</html>

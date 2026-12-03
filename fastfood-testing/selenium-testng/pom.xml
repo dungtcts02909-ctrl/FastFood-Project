@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.fastfood</groupId>
+        <artifactId>fastfood-testing</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>selenium-testng</artifactId>
+    <name>UI Automation (Selenium + TestNG + POM)</name>
+
+    <properties>
+        <selenium.version>4.27.0</selenium.version>
+        <testng.version>7.10.2</testng.version>
+    </properties>
+
+    <dependencies>
+        <!-- Selenium 4: đã kèm Selenium Manager -> TỰ TẢI chromedriver phù hợp, KHÔNG cần WebDriverManager -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+        <!-- TestNG: @Test, @BeforeClass, @AfterClass, groups, dependsOnMethods... -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+              Surefire tự nhận TestNG. Lọc theo nhóm:  mvn test -Dgroups=smoke
+              Chạy headless (CI):                      mvn test -Dheadless=true
+              Truyền tham số cho test:  systemPropertyVariables bên dưới đẩy -DbaseUrl, -Dheadless... vào JVM chạy test.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <baseUrl>${baseUrl}</baseUrl>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hồ sơ')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="narrow">
+    <h1>Hồ sơ cá nhân</h1>
+    <div th:replace="~{fragments :: msg}"></div>
+    <form method="post" th:action="${action}" class="card" novalidate>
+        <label>Email (không đổi được)</label>
+        <input type="text" th:value="${u.email}" disabled>
+        <label for="fullName">Họ tên</label>
+        <input id="fullName" name="fullName" type="text" th:value="${u.fullName}">
+        <label for="phone">Số điện thoại</label>
+        <input id="phone" name="phone" type="text" th:value="${u.phone}">
+        <button id="btnSaveProfile" type="submit">Lưu</button>
+    </form>
+</div>
+</main>
+</body>
+</html>

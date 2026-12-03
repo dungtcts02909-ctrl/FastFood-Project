@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Dùng cho ECLIPSE: chuột phải file này -> Run As -> TestNG Suite.
+  (Maven/GitHub Actions KHÔNG dùng file này; chúng quét lớp test và lọc bằng -Dgroups.)
+  Muốn chạy riêng nhóm smoke: bỏ comment khối <groups>.
+-->
+<suite name="FastFood UI Automation" verbose="1">
+    <test name="Register - Login - CRUD">
+        <!--
+        <groups><run><include name="smoke"/></run></groups>
+        -->
+        <classes>
+            <class name="com.fastfood.tests.RegisterTest"/>
+            <class name="com.fastfood.tests.LoginTest"/>
+            <class name="com.fastfood.tests.CategoryCrudTest"/>
+        </classes>
+    </test>
+</suite>

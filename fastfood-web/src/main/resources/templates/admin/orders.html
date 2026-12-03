@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý đơn hàng')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Quản lý đơn hàng</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<table id="orderTable">
+    <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
+    <tbody>
+    <tr th:each="o : ${orders}">
+        <td th:text="'#' + ${o.id}">#1</td>
+        <td th:text="${o.user.email}">email</td>
+        <td th:text="${o.createdAtText}">...</td>
+        <td th:text="${#numbers.formatInteger(o.total,0,'POINT')} + ' đ'">0</td>
+        <td><span class="badge" th:text="${o.status.label}">Chưa giao</span></td>
+        <td><a th:href="@{/admin/orders/{id}(id=${o.id})}">Chi tiết / Cập nhật</a></td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

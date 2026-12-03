@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý người dùng')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Quản lý tài khoản</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<a class="btn" th:href="@{/admin/users/new}">+ Thêm tài khoản</a>
+<table id="userTable" style="margin-top:12px">
+    <thead><tr><th>Họ tên</th><th>Email</th><th>SĐT</th><th>Vai trò</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.fullName}">Tên</td>
+        <td class="email" th:text="${u.email}">email</td>
+        <td th:text="${u.phone}">SĐT</td>
+        <td th:text="${u.role}">CUSTOMER</td>
+        <td>
+            <a class="btn small secondary" th:href="@{/admin/users/{id}/edit(id=${u.id})}">Sửa</a>
+            <form method="post" th:action="@{/admin/users/{id}/delete(id=${u.id})}"
+                  onsubmit="return confirm('Bạn có chắc muốn xóa tài khoản này?');">
+                <button type="submit" class="btn-delete small danger">Xóa</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

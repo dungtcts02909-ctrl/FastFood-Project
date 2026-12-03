@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - FastFood'">FastFood</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<!-- Thanh điều hướng: hiển thị theo trạng thái đăng nhập / vai trò -->
+<header class="top" th:fragment="header">
+    <a class="brand" th:href="@{/menu}">🍔 FastFood</a>
+    <nav>
+        <a th:href="@{/menu}">Thực đơn</a>
+        <a th:href="@{/combos}">Combo</a>
+        <th:block th:if="${session.loginUser == null}">
+            <a th:href="@{/register}">Đăng ký</a>
+            <a th:href="@{/login}">Đăng nhập</a>
+            <a th:href="@{/admin/login}">Quản trị</a>
+        </th:block>
+        <th:block th:if="${session.loginUser != null}">
+            <th:block th:if="${session.loginUser.admin}">
+                <a th:href="@{/admin/users}">Người dùng</a>
+                <a th:href="@{/admin/categories}">Loại món</a>
+                <a th:href="@{/admin/combos}">Combo (QL)</a>
+                <a th:href="@{/admin/orders}">Đơn hàng (QL)</a>
+                <a th:href="@{/admin/profile}">Hồ sơ</a>
+            </th:block>
+            <th:block th:unless="${session.loginUser.admin}">
+                <a th:href="@{/cart}">Giỏ hàng</a>
+                <a th:href="@{/orders}">Đơn của tôi</a>
+                <a th:href="@{/profile}">Hồ sơ</a>
+            </th:block>
+            <span class="hello" th:text="'Xin chào, ' + ${session.loginUser.fullName}">Xin chào</span>
+            <a th:href="@{/logout}">Đăng xuất</a>
+        </th:block>
+    </nav>
+</header>
+<!-- Thông báo: id="message", class = success | error | info (Selenium dựa vào id này) -->
+<div id="message" th:fragment="msg" th:if="${message != null}" th:class="${messageType}" th:text="${message}"></div>
+</body>
+</html>

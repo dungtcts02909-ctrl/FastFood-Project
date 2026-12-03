@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Combo')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="narrow">
+    <h1 th:text="${combo.id == null} ? 'Thêm combo' : 'Sửa combo'">Combo</h1>
+    <div th:replace="~{fragments :: msg}"></div>
+    <form method="post" th:action="@{/admin/combos/save}" class="card" novalidate>
+        <input type="hidden" name="id" th:value="${combo.id}">
+        <label for="name">Tên combo</label>
+        <input id="name" name="name" type="text" th:value="${combo.name}">
+        <label for="price">Giá (đ)</label>
+        <input id="price" name="price" type="text" th:value="${priceText}">
+        <label for="description">Mô tả</label>
+        <input id="description" name="description" type="text" th:value="${combo.description}">
+        <label>Các món trong combo</label>
+        <div th:each="p : ${allProducts}">
+            <label style="font-weight:normal">
+                <input type="checkbox" name="productIds" th:value="${p.id}" th:checked="${selectedIds.contains(p.id)}"
+                       style="width:auto">
+                <span th:text="${p.name}">Món</span>
+            </label>
+        </div>
+        <button id="btnSaveCombo" type="submit">Lưu</button>
+        <a class="btn secondary" th:href="@{/admin/combos}">Hủy</a>
+    </form>
+</div>
+</main>
+</body>
+</html>

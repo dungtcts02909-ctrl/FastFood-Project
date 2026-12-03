@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><title>Đăng nhập</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><a href="register.html">Đăng ký</a><a href="login.html">Đăng nhập</a></nav>
+<h1>Đăng nhập</h1>
+<label for="email">Email</label><input id="email" type="text">
+<label for="password">Mật khẩu</label><input id="password" type="password">
+<button id="btnLogin">Đăng nhập</button>
+<div id="message"></div>
+<script src="app.js"></script>
+<script>
+document.getElementById('btnLogin').addEventListener('click', function () {
+  var email = document.getElementById('email').value.trim();
+  var pass = document.getElementById('password').value;
+  if (!email || !pass) { return showMsg('Vui lòng nhập email và mật khẩu', false); }
+  var u = getUsers().find(function (x) { return x.email === email && x.password === pass; });
+  if (!u) { return showMsg('Email hoặc mật khẩu không đúng', false); }
+  LS.setItem('session', JSON.stringify({ email: u.email, role: u.role }));
+  setTimeout(function () { window.location.href = 'categories.html'; }, 300);   // chuyển trang bất đồng bộ
+});
+</script></body></html>

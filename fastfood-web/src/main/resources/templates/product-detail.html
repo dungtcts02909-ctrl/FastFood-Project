@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chi tiết món')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="card">
+    <h1 th:text="${product.name}">Tên món</h1>
+    <p class="muted">Loại: <span th:text="${product.category.name}">Burger</span></p>
+    <p class="price" th:text="${#numbers.formatInteger(product.price,0,'POINT')} + ' đ'">45.000 đ</p>
+    <p th:text="${product.description}">Mô tả</p>
+    <form method="post" th:action="@{/cart/add}">
+        <input type="hidden" name="itemType" value="PRODUCT">
+        <input type="hidden" name="refId" th:value="${product.id}">
+        <input class="qty" name="quantity" type="text" value="1" title="Số lượng">
+        <button type="submit">Thêm vào giỏ</button>
+    </form>
+</div>
+<a th:href="@{/menu}">&larr; Quay lại thực đơn</a>
+</main>
+</body>
+</html>

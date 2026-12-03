@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Thực đơn')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<h1>Thực đơn</h1>
+<div th:replace="~{fragments :: msg}"></div>
+<form id="searchForm" method="get" th:action="@{/menu}" class="card row">
+    <div><label for="q">Tên món</label><input id="q" name="q" type="text" th:value="${q}"></div>
+    <div><label for="minPrice">Giá từ</label><input id="minPrice" name="minPrice" type="text" th:value="${minPrice}"></div>
+    <div><label for="maxPrice">Giá đến</label><input id="maxPrice" name="maxPrice" type="text" th:value="${maxPrice}"></div>
+    <div><label for="categoryId">Loại món</label>
+        <select id="categoryId" name="categoryId">
+            <option value="">Tất cả</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"
+                    th:selected="${categoryId != null and categoryId == c.id}">Burger</option>
+        </select></div>
+    <button id="btnSearch" type="submit">Tìm kiếm</button>
+    <a class="btn secondary" th:href="@{/menu}">Xóa lọc</a>
+</form>
+<div class="grid">
+    <div class="card" th:each="p : ${products}">
+        <h3><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}">Tên món</a></h3>
+        <div class="muted" th:text="${p.category.name}">Loại</div>
+        <p class="price" th:text="${#numbers.formatInteger(p.price,0,'POINT')} + ' đ'">45.000 đ</p>
+        <form method="post" th:action="@{/cart/add}">
+            <input type="hidden" name="itemType" value="PRODUCT">
+            <input type="hidden" name="refId" th:value="${p.id}">
+            <input class="qty" name="quantity" type="text" value="1" title="Số lượng">
+            <button type="submit">Thêm vào giỏ</button>
+        </form>
+    </div>
+</div>
+</main>
+</body>
+</html>

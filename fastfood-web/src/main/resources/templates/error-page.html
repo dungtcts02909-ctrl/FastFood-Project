@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lỗi')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="card">
+    <h1 th:text="${errorTitle}">Lỗi</h1>
+    <p id="errorText" th:text="${errorText}">Thông báo lỗi</p>
+    <a class="btn" th:href="@{/menu}">Về trang chủ</a>
+</div>
+</main>
+</body>
+</html>

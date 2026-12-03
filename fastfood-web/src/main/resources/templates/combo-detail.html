@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chi tiết combo')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+<div class="card">
+    <h1 th:text="${combo.name}">Combo</h1>
+    <p th:text="${combo.description}">Mô tả</p>
+    <p class="price" th:text="${#numbers.formatInteger(combo.price,0,'POINT')} + ' đ'">89.000 đ</p>
+    <h3>Gồm có</h3>
+    <ul><li th:each="p : ${combo.products}" th:text="${p.name}">Món</li></ul>
+    <form method="post" th:action="@{/cart/add}">
+        <input type="hidden" name="itemType" value="COMBO">
+        <input type="hidden" name="refId" th:value="${combo.id}">
+        <input class="qty" name="quantity" type="text" value="1" title="Số lượng">
+        <button type="submit">Thêm vào giỏ</button>
+    </form>
+</div>
+<a th:href="@{/combos}">&larr; Quay lại danh sách combo</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+:root{--primary:#e4572e;--dark:#2b2d42;--bg:#faf7f2;--ok:#1b7f3b;--err:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:#222}
+header.top{background:var(--dark);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 24px}
+header.top a{color:#fff;text-decoration:none;margin-right:14px}
+header.top a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:bold;color:var(--primary)!important}
+nav{display:flex;flex-wrap:wrap;align-items:center}
+nav .hello{opacity:.8;margin-right:14px;font-size:14px}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
+h1{font-size:24px}
+.card{background:#fff;border-radius:8px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.price{color:var(--primary);font-weight:bold}
+.muted{color:#667;font-size:14px}
+label{display:block;font-weight:bold;margin-top:10px;font-size:14px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #bbb;border-radius:4px;font:inherit}
+.row input,.row select{width:auto;min-width:130px}
+.qty{width:70px!important;min-width:0!important}
+button,.btn{background:var(--primary);color:#fff;border:0;padding:8px 14px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block;font:inherit;margin-top:10px}
+button.secondary,.btn.secondary{background:#6b7280}
+button.danger{background:var(--err)}
+button.small{padding:4px 8px;margin:0 4px 0 0}
+#message{margin:12px 0;padding:10px 12px;border-radius:4px}
+#message.success{background:#d9f7d9;color:var(--ok)}
+#message.error{background:#fde2e2;color:var(--err)}
+#message.info{background:#e8f0fe;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#f1ede6}
+td form{display:inline}
+.badge{padding:2px 8px;border-radius:10px;font-size:13px;background:#eee}
+.narrow{max-width:420px}
+.right{text-align:right}
