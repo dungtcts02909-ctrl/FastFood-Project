@@ -1,0 +1,72 @@
+name: FastFood CI - Automated Testing
+
+on:
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+    inputs:
+      test_group:
+        description: "Select test group"
+        required: true
+        type: choice
+        default: smoke
+        options:
+          - smoke
+          - regression
+          - all
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: JUnit 5 and Selenium TestNG
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      TEST_GROUP: ${{ github.event.inputs.test_group || 'smoke' }}
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Prepare test group
+        shell: bash
+        run: |
+          if [ "$TEST_GROUP" = "all" ]; then
+            echo "GROUP_ARGS=" >> "$GITHUB_ENV"
+          else
+            echo "GROUP_ARGS=-Dgroups=$TEST_GROUP" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run JUnit 5 tests
+        working-directory: fastfood-testing
+        run: mvn -B -pl controller-junit5 test $GROUP_ARGS
+
+      - name: Run Selenium TestNG tests
+        working-directory: fastfood-testing
+        run: mvn -B -pl selenium-testng test $GROUP_ARGS -Dheadless=true
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: FastFood-Test-Reports-${{ github.run_number }}
+          path: |
+            fastfood-testing/controller-junit5/target/surefire-reports/
+            fastfood-testing/selenium-testng/target/surefire-reports/
+            fastfood-testing/selenium-testng/target/screenshots/
+          if-no-files-found: warn
+          retention-days: 14
